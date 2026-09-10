@@ -19,11 +19,16 @@ import PastGamePickerModal from '../components/PastGamePickerModal';
 import ContactModal from '../components/ContactModal';
 import ProjectsModal from '../components/ProjectsModal';
 import GlobalStatsModal from '../components/GlobalStatsModal';
+import ShutdownPopup from '../components/ShutdownPopup';
+import ShutdownNotice from '../components/ShutdownNotice';
 import Footer from '../components/Footer';
 
 const HTP_SHOWN_KEY = 'msrp-htp-shown';
 const VISITOR_DATE_KEY = 'msrp-visitor-date';
 const SCORE_SUBMITTED_DATE_KEY = 'msrp-score-submitted-date';
+const SHUTDOWN_POPUP_DISMISSED_KEY = 'msrp-shutdown-popup-dismissed';
+const SHUTDOWN_LAST_DAY = '2026-09-10';
+const SHUTDOWN_PERMANENT_FROM = '2026-09-11';
 
 function getTodayEST(): string {
   return new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -37,15 +42,27 @@ export default function DailyPage() {
   const { settings, updateSettings } = useSettings();
 
   const hasRecorded = useRef(false);
+  const today = getTodayEST();
+  const isPermanentShutdown = today >= SHUTDOWN_PERMANENT_FROM;
 
   useEffect(() => {
-    const today = getTodayEST();
     const lastRecorded = localStorage.getItem(VISITOR_DATE_KEY);
     if (lastRecorded !== today) {
       localStorage.setItem(VISITOR_DATE_KEY, today);
       recordAnalytics('UNIQUE_VISITORS');
     }
-  }, []);
+  }, [today]);
+
+  useEffect(() => {
+    if (today === SHUTDOWN_LAST_DAY && localStorage.getItem(SHUTDOWN_POPUP_DISMISSED_KEY) !== today) {
+      openModal('shutdown');
+    }
+  }, [today, openModal]);
+
+  const handleCloseShutdownPopup = useCallback(() => {
+    localStorage.setItem(SHUTDOWN_POPUP_DISMISSED_KEY, today);
+    closeModal();
+  }, [today, closeModal]);
 
   useEffect(() => {
     if (gameState === 'finished') {
@@ -92,38 +109,47 @@ export default function DailyPage() {
       />
 
       <main className="w-full max-w-[400px] flex-1">
-        {gameState === 'loading' && <LoadingScreen error={error} />}
-        {gameState === 'landing' && (
-          <LandingPage puzzleNumber={getPuzzleNumber()} onPlay={handlePlay} />
-        )}
-        {gameState === 'playing' && items[currentRound] && (
-          <GamePlay
-            item={items[currentRound]}
-            currentRound={currentRound}
-            totalRounds={totalRounds}
-            onSubmit={submitGuess}
-          />
-        )}
-        {gameState === 'revealing' && results[results.length - 1] && (
-          <RevealScreen
-            result={results[results.length - 1]}
-            currentRound={currentRound}
-            totalRounds={totalRounds}
-            onNext={nextRound}
-          />
-        )}
-        {gameState === 'finished' && (
-          <EndScreen
-            results={results}
-            stats={stats}
-            gameDate={items[0]?.game_date ?? ''}
-            onPlayPastGame={() => openModal('past-picker')}
-          />
+        {isPermanentShutdown ? (
+          <div className="flex flex-col items-center justify-center min-h-[70vh]">
+            <ShutdownNotice variant="permanent" />
+          </div>
+        ) : (
+          <>
+            {gameState === 'loading' && <LoadingScreen error={error} />}
+            {gameState === 'landing' && (
+              <LandingPage puzzleNumber={getPuzzleNumber()} onPlay={handlePlay} />
+            )}
+            {gameState === 'playing' && items[currentRound] && (
+              <GamePlay
+                item={items[currentRound]}
+                currentRound={currentRound}
+                totalRounds={totalRounds}
+                onSubmit={submitGuess}
+              />
+            )}
+            {gameState === 'revealing' && results[results.length - 1] && (
+              <RevealScreen
+                result={results[results.length - 1]}
+                currentRound={currentRound}
+                totalRounds={totalRounds}
+                onNext={nextRound}
+              />
+            )}
+            {gameState === 'finished' && (
+              <EndScreen
+                results={results}
+                stats={stats}
+                gameDate={items[0]?.game_date ?? ''}
+                onPlayPastGame={() => openModal('past-picker')}
+              />
+            )}
+          </>
         )}
       </main>
 
       <Footer onOpenModal={openModal} />
 
+      <ShutdownPopup open={activeModal === 'shutdown'} onClose={handleCloseShutdownPopup} />
       <HowToPlay open={activeModal === 'how-to-play'} onClose={closeModal} onContact={() => switchModal('contact')} />
       <StatsModal open={activeModal === 'stats'} onClose={closeModal} stats={stats} lastResults={lastResults} />
       <GlobalStatsModal open={activeModal === 'global-stats'} onClose={closeModal} gameDate={items[0]?.game_date ?? ''} />

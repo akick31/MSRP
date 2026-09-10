@@ -31,7 +31,7 @@ export interface RoundResult {
   score: number;
 }
 
-export type ModalId = 'how-to-play' | 'stats' | 'global-stats' | 'settings' | 'past-picker' | 'contact' | 'projects';
+export type ModalId = 'how-to-play' | 'stats' | 'global-stats' | 'settings' | 'past-picker' | 'contact' | 'projects' | 'shutdown';
 
 export interface GlobalStats {
   date: string;
