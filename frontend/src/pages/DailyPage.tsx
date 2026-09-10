@@ -53,10 +53,18 @@ export default function DailyPage() {
     }
   }, [today]);
 
+  const shutdownPopupTriggered = useRef(false);
+
   useEffect(() => {
-    if (today === SHUTDOWN_LAST_DAY && localStorage.getItem(SHUTDOWN_POPUP_DISMISSED_KEY) !== today) {
-      openModal('shutdown');
+    if (
+      shutdownPopupTriggered.current ||
+      today !== SHUTDOWN_LAST_DAY ||
+      localStorage.getItem(SHUTDOWN_POPUP_DISMISSED_KEY) === today
+    ) {
+      return;
     }
+    shutdownPopupTriggered.current = true;
+    openModal('shutdown');
   }, [today, openModal]);
 
   const handleCloseShutdownPopup = useCallback(() => {

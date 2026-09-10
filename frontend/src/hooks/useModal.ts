@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { ModalId } from '../types';
 
@@ -7,17 +8,17 @@ export function useModal() {
 
   const activeModal = searchParams.get('modal') as ModalId | null;
 
-  function openModal(id: ModalId) {
+  const openModal = useCallback((id: ModalId) => {
     setSearchParams({ modal: id }, { replace: false });
-  }
+  }, [setSearchParams]);
 
-  function closeModal() {
+  const closeModal = useCallback(() => {
     navigate(-1);
-  }
+  }, [navigate]);
 
-  function switchModal(id: ModalId) {
+  const switchModal = useCallback((id: ModalId) => {
     setSearchParams({ modal: id }, { replace: true });
-  }
+  }, [setSearchParams]);
 
   return { activeModal, openModal, closeModal, switchModal };
 }
