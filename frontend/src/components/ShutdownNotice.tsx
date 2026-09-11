@@ -35,16 +35,18 @@ export default function ShutdownNotice({ variant }: ShutdownNoticeProps) {
         for other projects.
       </p>
       <p className="text-sm text-msrp-muted">
-        I'm also brainstorming new ideas in a similar spirit. Check back on this page or{' '}
+        I'm also building a new game called Calibration. Each day you get five real facts, like a
+        building's height or a country's population, and instead of guessing one number you guess a
+        range. The tighter and more correct your range, the higher you score. Play it at{' '}
         <a
-          href="https://polyloon.com"
+          href="https://calibrationgame.app"
           target="_blank"
           rel="noopener noreferrer"
           className="text-msrp-accent underline hover:opacity-80 transition-opacity"
         >
-          polyloon.com
-        </a>{' '}
-        for updates. I'll share more once I have more to share.
+          calibrationgame.app
+        </a>
+        .
       </p>
     </div>
   );

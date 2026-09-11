@@ -16,6 +16,11 @@ const PROJECTS = [
     url: 'https://apps.apple.com/us/app/sine-the-waveform-puzzle/id6756984657',
     description: 'An oscilloscope puzzle game on iOS. Try to match your own waveform with procedurally generated ones.',
   },
+  {
+    name: 'Wardle',
+    url: 'https://wardlegame.app/',
+    description: 'A daily baseball stats guessing game. Guess a player\'s full-season WAR from their real stat line.',
+  },
 ];
 
 export default function ProjectsModal({ open, onClose }: ProjectsModalProps) {
