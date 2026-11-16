@@ -65,6 +65,6 @@ Frontend dev server proxies `/api` to `localhost:777`.
 
 ## Config notes (`application.properties`)
 
-- `spring.mail.password` must be a Gmail App Password (not the account password). Generate at myaccount.google.com -- Security -- App passwords.
+- Mail is sent via Fastmail SMTP (`smtp.fastmail.com:587`). `spring.mail.password` must be a Fastmail app password with SMTP access, not the account password.
 - `msrp.admin.api-key` gates the `/admin/*` endpoints.
 - `cors.allowed.origins` is a comma-separated list of allowed frontend origins.

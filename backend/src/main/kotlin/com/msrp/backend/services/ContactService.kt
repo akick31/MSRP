@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service
 @Service
 class ContactService(
     private val mailSender: JavaMailSender,
-    @Value("\${spring.mail.username}") private val mailUsername: String,
+    @Value("\${contact.email}") private val contactEmail: String,
 ) {
     private val log = LoggerFactory.getLogger(ContactService::class.java)
 
@@ -32,8 +32,8 @@ class ContactService(
             require(message.isNotBlank()) { "Message is required" }
 
             val mail = SimpleMailMessage()
-            mail.setTo(mailUsername)
-            mail.setFrom(mailUsername)
+            mail.setTo(contactEmail)
+            mail.setFrom(contactEmail)
             mail.replyTo = email
             mail.subject = "[MSRP] $subject"
             mail.text =

@@ -10,7 +10,7 @@ pipeline {
         DB_USERNAME = credentials('DB_USERNAME')
         DB_PASSWORD = credentials('DB_PASSWORD')
         ADMIN_API_KEY = credentials('MSRP_ADMIN_API_KEY')
-        MAIL_USERNAME = credentials('MSRP_MAIL_USERNAME')
+        EMAIL_USERNAME = credentials('EMAIL_USERNAME')
         MAIL_PASSWORD = credentials('MSRP_MAIL_PASSWORD')
         CORS_ALLOWED_ORIGINS = credentials('MSRP_CORS_ALLOWED_ORIGINS')
         JAVA_HOME = '/usr/lib/jvm/java-17-openjdk-amd64'
@@ -113,9 +113,10 @@ spring.jackson.property-naming-strategy=SNAKE_CASE
 
 msrp.admin.api-key=${env.ADMIN_API_KEY}
 
-spring.mail.host=smtp.protonmail.ch
+spring.mail.host=smtp.fastmail.com
 spring.mail.port=587
-spring.mail.username=${env.MAIL_USERNAME}
+spring.mail.username=${env.EMAIL_USERNAME}
+contact.email=contact@polyloon.com
 spring.mail.password=${env.MAIL_PASSWORD}
 spring.mail.properties.mail.smtp.auth=true
 spring.mail.properties.mail.smtp.starttls.required=true
