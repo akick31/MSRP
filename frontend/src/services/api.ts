@@ -66,6 +66,7 @@ export async function submitContact(payload: {
   email: string;
   subject: string;
   message: string;
+  company: string;
 }): Promise<void> {
   await request('/contact', { method: 'POST', body: JSON.stringify(payload) });
 }

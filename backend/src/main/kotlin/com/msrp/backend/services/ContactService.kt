@@ -20,6 +20,8 @@ class ContactService(
     }
 
     fun send(request: ContactRequest): ResponseEntity<Any> {
+        if (!request.company.isNullOrBlank()) return ResponseEntity.ok(mapOf("success" to true))
+
         return try {
             val name = request.name.trim().take(100)
             val email = request.email.trim().take(200)
